@@ -1,0 +1,5 @@
+site_name: "Multimodal AI API & MCP Gateway Field Guide (2026)"
+theme:
+  name: readthedocs
+nav:
+  - Field Guide: index.md
