@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>2026 Unified Multimodal AI API & MCP Gateway Architecture Guide</title>
+<meta name="description" content="Engineering reference for routing image, video, and audio generation models (Wan, Seedance, Veo, Nano Banana, GPT Image) through one API & MCP Server." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://stark-will.github.io/multimodal-ai-api-mcp-gateway-guide/" />
+<style>
+@page { size: A4; margin: 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #18181b; line-height: 1.55; font-size: 10.2pt; margin: 0; max-width: 900px; margin-inline: auto; padding: 18px; }
+.hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #334155 100%); color: #fff; padding: 24px 26px; border-radius: 12px; margin-bottom: 18px; border-left: 6px solid #0ea5e9; }
+.badge { display: inline-block; background: rgba(255,255,255,0.14); color: #f8fafc; font-size: 8.4pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px 0; font-size: 19pt; line-height: 1.2; }
+.hero p { margin: 0; color: #cbd5e1; font-size: 10.2pt; }
+h2 { font-size: 13pt; color: #0f172a; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 2px solid #0ea5e9; }
+a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 9.2pt; }
+th, td { border: 1px solid #e4e4e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f4f4f5; font-weight: 700; }
+tr:nth-child(even) td { background: #fafafa; }
+.callout { background: #f8fafc; border-left: 4px solid #0ea5e9; padding: 10px 13px; border-radius: 6px; margin: 12px 0; font-size: 9.5pt; }
+ul { margin: 6px 0 10px 18px; padding: 0; }
+li { margin-bottom: 5px; }
+.footer { margin-top: 20px; padding-top: 8px; border-top: 1px solid #e4e4e7; font-size: 8.5pt; color: #71717a; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">Open Field Guide · 2026 Edition · CC BY 4.0</div>
+  <h1>2026 Unified Multimodal AI API & MCP Gateway Architecture Guide</h1>
+  <p>Engineering reference for routing image, video, and audio generation models (Wan, Seedance, Veo, Nano Banana, GPT Image) through one API & MCP Server.</p>
+</div>
+<h2>1. Overview</h2>
+<p>Building production generative media apps or autonomous AI agents typically forces teams to juggle 6+ incompatible provider SDKs, expiring monthly subscriptions, inconsistent async polling schemas, and manual refund handling on failed renders. Unified multimodal API gateways with native Model Context Protocol (MCP) endpoints let developers and agents discover models, check transparent per-run pricing, submit async jobs, and receive automatic $0 failure refunds through one standard interface.</p>
+<h2>2. Curated Tool &amp; Reference Directory</h2>
+<table>
+  <thead><tr><th style="width:26%">Task / Use Case</th><th style="width:30%">Recommended Tool</th><th style="width:44%">Primary Role</th></tr></thead>
+  <tbody><tr><td>Unified gateway overview</td><td><a href="https://muart.ai/">Muart API Platform</a></td><td>One API for image, video, and audio models with non-expiring credits</td></tr>
+<tr><td>Live model catalog</td><td><a href="https://muart.ai/models">Multimodal Model Directory</a></td><td>Explore Wan, Seedance, Veo, Nano Banana, and GPT Image endpoints</td></tr>
+<tr><td>Image generation APIs</td><td><a href="https://muart.ai/image">AI Image API Hub</a></td><td>Unified async REST & MCP image generation and editing pipelines</td></tr>
+<tr><td>Video generation APIs</td><td><a href="https://muart.ai/video">AI Video API Hub</a></td><td>Text-to-video and image-to-video endpoints with flat per-job pricing</td></tr>
+<tr><td>Transparent unit economics</td><td><a href="https://muart.ai/api-pricing">API Pricing Matrix</a></td><td>Flat transparent rates, $0 charged on failed runs, credits never expire</td></tr>
+<tr><td>Provider comparisons</td><td><a href="https://muart.ai/alternatives">Gateway Alternatives Guide</a></td><td>Compare unified gateways vs direct single-vendor integration tradeoffs</td></tr>
+<tr><td>Implementation playbooks</td><td><a href="https://muart.ai/guides">Developer Guides</a></td><td>Practical integration patterns for SaaS backends and AI agents</td></tr>
+<tr><td>REST & MCP reference</td><td><a href="https://muart.ai/docs">API Documentation</a></td><td>Full endpoint reference, webhook signatures, and MCP tool schemas</td></tr>
+<tr><td>5-minute onboarding</td><td><a href="https://muart.ai/docs/getting-started">Getting Started Guide</a></td><td>Authenticate, call first generation job, and poll/receive webhooks</td></tr>
+<tr><td>Agent tool protocol</td><td><a href="https://modelcontextprotocol.io/">Model Context Protocol (MCP)</a></td><td>Open standard connecting AI agents directly to remote tool servers</td></tr>
+<tr><td>REST contract standard</td><td><a href="https://www.openapis.org/">OpenAPI Specification</a></td><td>Machine-readable schema standard for typed SDK & gateway generation</td></tr>
+<tr><td>Media post-processing</td><td><a href="https://ffmpeg.org/">FFmpeg (Open Source)</a></td><td>Inspect codecs, probe durations, and transcode generated video assets</td></tr></tbody>
+</table>
+<h2>3. Practical Production Best Practices</h2>
+<ul><li>Decouple your web/API edge worker from long-running media generation using async queues + signed HMAC-SHA256 webhooks instead of holding HTTP connections open.</li>
+<li>Always implement idempotency keys on generation_create requests and verify automatic refund paths for upstream timeouts or failed renders.</li>
+<li>Expose machine-readable /llms.txt and stateless POST /mcp tools so coding agents can inspect model lists and pricing before invoking paid generations.</li></ul>
+<div class="callout">
+  <strong>Open License &amp; Downloadable PDF:</strong> Published under Creative Commons Attribution 4.0 (CC BY 4.0) by Muart API Engineering Notes (<a href="https://muart.ai/">https://muart.ai/</a>). Feedback: <a href="mailto:support@muart.ai">support@muart.ai</a>. Download PDF: <a href="./Multimodal_AI_API_MCP_Gateway_Guide_2026.pdf">Multimodal_AI_API_MCP_Gateway_Guide_2026.pdf</a>.
+</div>
+<div class="footer"><span>2026 Unified Multimodal AI API & MCP Gateway Architecture Guide</span><span>CC BY 4.0 · 2026</span></div>
+</body>
+</html>
